@@ -34,7 +34,7 @@ html{scroll-padding-top:72px}
 @media(min-width:861px){.hero .stage{position:sticky;top:16px}}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:Inter,"Noto Sans JP",sans-serif;fill:currentColor}
-.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .steps button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px;color:var(--sub)}
 .steps button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .steps button .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;font-size:14px}
@@ -84,11 +84,7 @@ table.own{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.own
 <body>
 <section class="band" id="flow"><div class="in hero">
 <div>
-<h1>AWS KMS のしくみ</h1>
-<p class="lead">KMS は<b>暗号鍵を預かる金庫</b>。鍵そのものは金庫から出ず、アプリは「この鍵で暗号化して」「復号して」と頼んで<b>結果だけ</b>を受け取る。</p>
-<p class="lead">大きなデータは、KMS が作る使い捨ての<b>データキー</b>で手元で暗号化する。右の図をステップごとに見てみよう。</p>
 <ol class="steps" id="steps"></ol>
-<div class="ctl"><button id="prev" type="button">前へ</button><button id="next" type="button" class="pri">次へ</button></div>
 </div>
 
 <figure class="stage">
@@ -172,8 +168,6 @@ const show=n=>{
 const keep=document.querySelectorAll('#flow g[data-s="4"]')[1];
 const show2=n=>{show(n);if(keep&&cur>=4)keep.style.opacity=1};
 btns.forEach(b=>b.addEventListener('click',()=>show2(+b.dataset.i)));
-document.getElementById('prev').addEventListener('click',()=>show2(cur-1));
-document.getElementById('next').addEventListener('click',()=>show2(cur<steps.length?cur+1:1));
 show2(1);
 }
 </script>
